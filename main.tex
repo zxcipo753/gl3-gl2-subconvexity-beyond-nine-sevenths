@@ -1,0 +1,1287 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=1.1in,headheight=15pt,headsep=15pt,footskip=30pt]{geometry}
+\usepackage{amsmath,amsthm,amssymb,mathtools}
+\usepackage{lmodern}
+\usepackage{fancyhdr}
+\usepackage[hidelinks,bookmarksnumbered=true,pdfauthor={Peiwei Wu and Qian Peng},
+ pdftitle={Beyond 9/7 for GL(3) x GL(2) in the GL(2) spectral aspect}]{hyperref}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\footnotesize\scshape Peiwei Wu and Qian Peng}
+\fancyhead[R]{\footnotesize Spectral subconvexity for $\mathrm{GL}(3)\times\mathrm{GL}(2)$}
+\fancyfoot[C]{\thepage}
+\renewcommand{\headrulewidth}{0pt}
+\setlength{\parindent}{1.25em}
+\setlength{\emergencystretch}{1.7em}
+\raggedbottom
+\clubpenalty=7000
+\widowpenalty=7000
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}{Proposition}[section]
+\newtheorem{lemma}[proposition]{Lemma}
+\newcommand{\GL}{\mathrm{GL}}
+\newcommand{\SL}{\mathrm{SL}}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\R}{\mathbb R}
+\newcommand{\ind}{\mathbf{1}}
+\newcommand{\doi}[2]{\href{https://doi.org/#1}{#2}}
+\newcommand{\arxiv}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\title{Beyond $9/7$ for $\GL(3)\times\GL(2)$\\[3pt] in the $\GL(2)$ spectral aspect}
+\author{Peiwei Wu \and Qian Peng\thanks{Corresponding author. Email: \texttt{qianpeng@student.unimelb.edu.au}.}}
+\date{December 28, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+For a fixed level-one $\GL(3)$ Hecke--Maass cusp form $\pi$ and a level-one
+$\GL(2)$ Hecke--Maass cusp form $f$ of spectral parameter $k$, we prove
+$L(1/2,\pi\times f)\ll_{\pi,\varepsilon} k^{9/7-\eta+\varepsilon}$
+for some absolute $\eta>0$. No self-duality assumption on $\pi$ is needed.
+The key estimate concerns an oscillatory matrix sampled on two arithmetic
+progressions. Averaging a fixed even trace over the paired residue classes
+imposes two vanishing sums on the dual frequencies. We combine these
+constraints with a bound for the number of alternating coordinate changes
+that return close to their starting point.
+\end{abstract}
+
+\section{Introduction}\label{sec:intro}
+
+Let $f$ vary over the Hecke--Maass cusp forms for $\SL_2(\Z)$ with
+Laplacian eigenvalue $1/4+k^2$. For fixed $\pi$ on $\SL_3(\Z)$ the
+analytic conductor of the Rankin--Selberg convolution at the center is
+$\asymp_\pi k^6$, giving the convexity exponent $3/2$. The distinction
+between a general $\pi$ and a self-dual $\pi$ is important here. For
+self-dual $\pi$ the first moment method gives the exponent $6/5$ by
+Lin, Nunes and Qi~\cite{LNQ}. Extracting an individual value from that
+moment uses positivity. For general $\pi$, Huang's uniform
+bound~\cite{Huang} gives $27/20$ at the center. In December 2026,
+Aolin Han~\cite[Theorem~1.1]{Han} obtained $9/7$ in this spectral
+aspect. We improve on the latter exponent.
+
+\begin{theorem}\label{thm:main}
+There exists an absolute constant $\eta>0$ such that, for every fixed
+Hecke--Maass cusp form $\pi$ for $\SL_3(\Z)$, every Hecke--Maass cusp
+form $f$ for $\SL_2(\Z)$ as above with $k\ge1$, and every
+$\varepsilon>0$,
+\[
+  \left|L\!\left(\tfrac12,\pi\times f\right)\right|
+              \ll_{\pi,\varepsilon} k^{9/7-\eta+\varepsilon}.
+\]
+This includes non-self-dual $\pi$. The implied constant may depend on
+$\pi$ and $\varepsilon$. The saving is existential, with no explicit
+numerical value asserted. The exponent $5/4$, the Weyl exponent $1$ and
+hybrid uniformity in $k$ and the height of evaluation at the improved
+exponent remain open in this generality.
+\end{theorem}
+
+\subsection{Where the exponent comes from}
+At the longest length $N\asymp k^3$ in the approximate functional equation,
+the two competing bounds in Han's argument
+\cite[(7.23)--(7.24)]{Han} have sizes
+\[
+                 \frac{N}{Q^{3/2}}\qquad\text{and}\qquad
+                 \frac{k^2Q^2}{N}.
+\]
+They balance at $Q\asymp k^{8/7}$. Increasing $Q$ by a factor
+$k^\delta$ saves $k^{3\delta/2}$ on the zero frequency and costs
+$k^{2\delta}$ on the nonzero frequencies. Thus we need cancellation
+in the latter precisely when their bound nearly attains its maximum.
+
+We follow Han's scaled form of the Heath-Brown delta method
+\cite{HB,Han} and his determinant-one parametrization. We derive the
+scaled delta identity, the complete character sums, the transform
+estimates and the coarse bilinear bound independently below, keeping
+$Q$ free. We do not assume Han's subconvexity theorem.
+
+The difficulty is the constant term in the progression mean square
+\cite[(7.9)]{Han}. In our notation the factor is
+$1+M/(n|c|D)$ in \eqref{e25}. Even one Dirichlet monomial incurs the
+constant term when the two mean squares are estimated separately.
+At the balancing point a typical progression has $k^{4/7}$ terms and
+the phase parameter is $D\asymp k^{5/7}$. A mixed derivative bounded
+away from zero does not suffice to save a power on such grids.
+Indeed, take $R=J^4$ and $D=J^5$ for a positive integer $J$. The matrix
+\[
+          \bigl(D^{-1/2}e(Dij/R^2)\bigr)_{1\le i,j\le R},
+          \qquad e(t)=\exp(2\pi i t),
+\]
+is an unnormalized Fourier matrix of order $J^3$ repeated $J$ times
+on each axis and scaled by $D^{-1/2}$. Its operator norm is
+$D^{-1/2}J\sqrt{J^3}=1$.
+
+\subsection{How the residue average enters}
+We retain the complex phase in the matrix and average an even trace
+over the paired translations of its two grids. After Poisson summation
+this average initially gives one congruence. On the relevant frequency
+range it forces two integer sums to vanish. The gradient equations then
+describe a sequence of alternating changes of the two coordinates.
+Closing the trace requires the resulting path to return close to its
+starting point.
+
+Sections~\ref{sec:curv} and~\ref{sec:count} show that the two sums and the
+return condition together cost $J^{-11/2+o(1)}$ in normalized counting
+measure. The curvature needed for this estimate is already visible in
+six consecutive steps. In Section~\ref{sec:trace}, the choice
+$J=D^{19/100+o(1)}$ makes this gain exceed the residual factor $D$ in the
+trace, since $(19/100)(11/2)>1$. Sections~\ref{sec:auto}
+and~\ref{sec:poisson} isolate the scales on which the trace estimate is
+needed. Section~\ref{sec:finish} identifies the exact phase and embeds
+the progressions into grids of the required spacing.
+
+\paragraph{Conventions.}
+We work along sequences tending to infinity. A subpower upper bound,
+written $Z^{o(1)}$, means $O_\epsilon(Z^\epsilon)$ for every fixed
+$\epsilon>0$ eventually along the sequence. A quantity of two-sided
+subpower size satisfies this bound in absolute value together with its
+reciprocal. All dimensions are fixed before taking limits. Derivative
+estimates are in the displayed, rescaled variables. We specify the
+finite orders needed in the trace argument in Section~\ref{sec:budget}.
+
+\section{Coordinate changes and curvature}\label{sec:curv}
+
+Let $D\to\infty$, $J=D^{19/100+o(1)}$. On a rectangle in a fixed compact subset of the positive
+quadrant, with a slightly enlarged rectangle available, consider a smooth real function $S(x,y)$
+with
+\begin{equation}\label{e1}
+ S=S_0+O_{C^j}(D^{-1/10}),\qquad
+ S_0=C\,[\epsilon(t-t^{-1})]^{3/2},\qquad
+ t=(a_0 y/x)^{1/3},\qquad \epsilon=\pm1.
+\end{equation}
+Here $a_0\asymp1$, $|C|$ and $\epsilon(t-t^{-1})>0$ have subpower size in both directions,
+uniformly on the enlargement. The margins of enlargement are at least $D^{-o(1)}$. These
+conditions can always be restricted to smaller rectangles. All derivatives of $S$ are subpower
+bounded. The sign $\epsilon$ in \eqref{e1} is unrelated to the small exponent used in Section~5.
+For $F(w)=C[2\epsilon\sinh(w/3)]^{3/2}$, $w=\log(a_0 y/x)$, we have
+\[
+ K_0=(S_0)_{xy}=-F''(w)/(xy).
+\]
+Indeed, with $g=2\epsilon\sinh(w/3)>0$, differentiation gives $F''(w)/C=(3g^2+4)/(12\sqrt g)$.
+Thus $K=S_{xy}$ has constant sign and $|K|^{\pm1}\le J^{o(1)}$.
+
+Starting at $z=(x,y)$, an $X$ step of size $p$ changes $x$ to $u$ by
+\[
+ S_y(u,y)-S_y(x,y)=p.
+\]
+A $Y$ step of size $p$ changes $y$ to $v$ by $S_x(x,v)-S_x(x,y)=p$. We count only trajectories
+in the rectangle. Monotonicity gives uniqueness. For a fixed number of steps, the states and all
+their derivatives in the step parameters are subpower bounded, by implicit differentiation. A
+single step at fixed parameter has Jacobian determinant $K(\text{old})/K(\text{new})$ in the
+state, so every subsequent state transformation also has subpower bounded inverse differential.
+On paths in the original rectangle all these maps extend to neighborhoods of radius $J^{-o(1)}$
+in the step parameters. Indeed at each step a position margin $d$ gives an image margin at least
+$d\inf |K|$ and previous errors increase by subpower factors. We may choose any fixed number of
+nested intermediate rectangles between the original and enlarged ones.
+
+\subsection{Second variations in six steps}
+
+Why use two triples of steps? An $XYX$ path has a free intermediate
+abscissa even when its start and end are fixed. Moving this abscissa
+gives a direction in parameter space with zero first variation at the
+endpoint. Its second variation, taken along a straight line in that
+direction, need not vanish. The transposed triple supplies a second
+direction, so that we can test every projection of the endpoint.
+For the word $XYX$, write its successive new coordinates as $u,v,w_1$. At a fixed start the
+inverse map from these coordinates to the three step parameters is
+\[
+ P=(S_y(u,y)-S_y(x,y),\
+ S_x(u,v)-S_x(u,y),\
+ S_y(w_1,v)-S_y(u,v)).
+\]
+If $E_3$ is the endpoint map in the parameters, $V=P_u$ has $dE_3 V=0$, and
+\begin{equation}\label{e2}
+ d^2 E_3[V,V]=-dE_3 P_{uu}.
+\end{equation}
+Use the transposed formula for $YXY$. For $XYXYXY$ take $V_1,V_2$ supported on the first three
+and last three parameters, respectively, constructed this way with the relevant start held fixed.
+Write $E_6$ for its endpoint and set
+\[
+ \Delta=\det\big(d^2E_6[V_1,V_1],d^2E_6[V_2,V_2]\big).
+\]
+The first vector in this determinant is the vector in \eqref{e2} transported by the last three
+steps, since its first variation vanishes.
+
+For $S_0$ this determinant is a nonzero algebraic function of the six successive new positions.
+Here are details proving nonvanishing. For $XYX$ set $w_1=u$, $v=y+s$, and $l=\log|K|$. Applying
+the triangular inverse differential to $P_{uu}$ gives
+\[
+ \begin{aligned}
+ dx_1&=l_x(u,y),\qquad dx_2=l_x(u,y)-l_x(u,v),\\
+ dy_1&=\frac{S_{xxx}(u,v)-S_{xxx}(u,y)-
+ (S_{xx}(u,v)-S_{xx}(u,y))l_x(u,y)}{K(u,v)}.
+ \end{aligned}
+\]
+Consequently the result in \eqref{e2} is $s(l_{xy},-l_{xx})+O(s^2)$ at $(u,y)$. For $YXY$ the
+corresponding vector is $s'(-l_{yy},l_{xy})+O((s')^2)$, in the original coordinate order. Take
+the first and third steps of each triple zero, and middle displacements $s,s'$. The coefficient
+of $ss'$ in $\Delta$ is $-\det\nabla^2 l$ at the start. With $S=S_0$ and $v_0(w)=\log|F''(w)|$,
+\begin{equation}\label{e3}
+ x^2y^2\det\nabla^2 l=1+2v_0''-(v_0')^2
+ =\frac{3}{4w^2}+O(1)\quad(w\to0^\pm).
+\end{equation}
+This proves nonvanishing on both branches. The calculation concerns existence of a nonzero
+function. No pointwise lower bound on \eqref{e3} is needed.
+
+\subsection{A uniform exceptional set}
+
+\begin{lemma}\label{lem:bad}
+Let $\beta=10^{-9}$. For each starting state, among the six-step paths with parameters in
+$J^{-1}\mathbb Z$, the number having
+\[
+                         |\Delta|<J^{-1/1000}
+\]
+is at most $J^{6-\beta}$ for all sufficiently large $J$. The same assertion holds with a fixed
+constant multiplying the threshold.
+\end{lemma}
+
+\begin{proof}
+We give details on uniformity, since a sublevel estimate with a constant depending arbitrarily
+on the starting point would be insufficient. For the model phase, first change coordinates by
+$x=x_* X,\ y=y_*Y$ with $y_*$ the starting height and $x_*=a_0 y_*$. Divide the phase by $C$.
+The step units change by $C/y_*,C/x_*$ respectively. Under these diagonal linear changes the
+vectors $P_u$ transform by the corresponding step scales divided by the unit of the first moved
+coordinate. The second variations transform by the state scales divided by the square of that
+unit. Hence the determinant changes only by factors of subpower size in both directions. Now
+$a_0=C=y_{\rm start}=1$ in the normalized model. The starting abscissa occurs only in the
+additive constant of the first parameter in the inverse map. It disappears from all derivatives
+with respect to the six new positions. In particular $\Delta$ as a function of those positions
+is independent of the start.
+
+Take as variables $t_i=(Y_i/X_i)^{1/3}$ at the six states just after each step. Successively the
+new $X$ is $Y/t_i^3$ or the new $Y$ is $X t_i^3$. This is a triangular change of variables with
+Jacobian and inverse uniformly bounded on the compact position ranges. In these variables the
+model determinant is obtained by rational operations and the radicals
+$\sqrt{\epsilon(t_i-t_i^{-1})}$, using only the inverse triangular differentials and \eqref{e2}.
+The domain with all $t_i$ on the prescribed side of 1 is connected and the function is analytic
+there. It is nonzero as an element of the field of algebraic functions by \eqref{e3}, since the
+starting abscissa is free. Consequently it satisfies a polynomial equation
+\[
+ \sum_{j=0}^b P_j(t_1,\ldots,t_6)\Delta_{\rm model}^j=0,\qquad P_0\ne0
+\]
+with fixed coefficients obtained by clearing denominators in the minimal
+polynomial. There are just two choices of sign. At fixed positions the
+bounds for $K$ and \eqref{e2} show that replacing $S_0$ by $S$ changes
+the determinant by $O(D^{-1/10+o(1)})$. Hence every exceptional path satisfies
+\[
+                     |P_0(t)|\le J^{-1/1000+o(1)}.
+\]
+
+For a nonzero polynomial of degree $d>0$ on a bounded box the volume where its absolute value is
+at most $b_0$ is $O(b_0^{1/d})$. Rotate a direction with nonzero top homogeneous part to the
+first axis, factor on each line and use that one root is within $O(b_0^{1/d})$. A nonzero
+constant gives an empty set for small $b_0$. Around each exceptional grid point take a disjoint
+cube of side $1/(2J)$ in step space. The paths extend there and $P_0$ changes by at most
+$J^{-1+o(1)}$. The map to the six ratios is injective with inverse Jacobian bounded by
+$J^{o(1)}$, by triangularity and the bounds on $K$. The volume estimate proves the assertion,
+for instance with $\beta=1/(3000\max(1,d_+,d_-))$ using the two polynomial degrees.
+
+\emph{Degree bound.} We now bound the degree to fix the order of the trace. Write
+$r_i=\sqrt{\epsilon(t_i-t_i^{-1})}$. Use the full inverse step map $P$ from the six new
+coordinates $u_1,\dots,u_6$ to the parameters. Its first and fourth columns are the two
+directions used above. The endpoint consists of coordinates 5 and 6. Thus by \eqref{e2} the two
+vectors in $\Delta_{\rm model}$ are the last two components of
+$-(P')^{-1}P_{u_i u_i}$ for $i=1,4$. The derivative of the constant initial term of $P$ is zero.
+Clear denominators in $P'$ and both columns $P_{u_i u_i}$ by multiplying each by
+$Q_0=\prod_i t_i^{20}(t_i^2-1)^3$. Each entry is now linear in the radicals with polynomial
+coefficients of total degree at most 216. In fact a derivative of $S_0$ of orders $a,b$ with
+$a+b\le3$ is a sum of terms of the form
+\[
+ X^{-a}Y^{-b} r_i\, [\epsilon(t_i-t_i^{-1})]^{1-j}
+       \prod_{\nu=1}^j(c_\nu t_i+c'_\nu/t_i),\qquad 0\le j\le3,
+\]
+by logarithmic differentiation, with new constants at each occurrence. Position powers have
+Laurent exponents of magnitude at most 9 per variable. The last factors after removing $r_i$
+have denominator dividing $t_i(t_i^2-1)^2$ with numerator of degree at most 6. This gives degree
+at most 36 per variable after clearing.
+
+Use adjugates and clear the common squared determinant in the two-column determinant. Its
+numerator is a nonzero expression of degree at most $12\cdot216$ in the base variables and at
+most 12 in radicals. Take the product over all 64 independent radical signs. This is nonzero
+because the six radicands have independent square classes over the rational function field, as
+seen at the simple zero $t_i=1$ of the $i$th radicand alone. To see the independence by
+induction, observe that an element of the previous extension whose square lies in the base must
+be a simultaneous eigenvector for the sign changes, hence a base multiple of one radical
+monomial. The product is even in each radical. Substitute $r_i^2=\epsilon(t_i^2-1)/t_i$ and
+multiply by $\prod_i t_i^{384}$. The resulting nonzero polynomial has degree at most
+$64\cdot12\cdot216+2\cdot384+6\cdot384=168960$.
+It can serve in place of $P_0$ in the sublevel argument since one numerator factor is small and
+all other factors and cleared determinants are bounded on the compact position ranges. Thus
+$\beta=10^{-9}$ suffices on both branches.
+\end{proof}
+
+\section{Counting returns}\label{sec:count}
+
+Choose $r=600$, $\beta=10^{-9}$ and $B=13\cdot 10^9>r+12/\beta$. Fix $m=6B=78\,000\,000\,000$.
+
+\begin{proposition}\label{prop:return} With a prescribed starting state $z$, form the endpoint
+$E(p)$ of $m$ alternating steps beginning with $X$. All parameter vectors $p$ below have mesh
+$1/J$. Write $\Sigma_X,\Sigma_Y$ for the sums of the parameters of the two types. Uniformly in
+$z$,
+\begin{equation}\label{e4}
+ J^{-m}\#\bigl\{p:\ \Sigma_X=\Sigma_Y=0,\ |E(p)-z|\le J^{-9/5}\bigr\}
+ \le J^{-11/2+o(1)}.
+\end{equation}
+Only paths staying in the rectangle are counted.
+\end{proposition}
+
+\begin{proof}
+Use a smooth nonnegative majorant $A(p)$ equal to one on the paths under consideration and
+supported on paths in an intermediate rectangle, with all fixed derivatives subpower bounded.
+Take the product of cutoffs on the states, extended by zero outside the region of definition of
+the steps. The margins in Section~2 justify this construction and allow a further enlargement.
+The parameter box has side at most $J^{o(1)}$.
+
+We first prove, uniformly for unit $\nu\in\mathbb R^2$, all linear forms $b\cdot p$, and
+$J^{1/20}\le T\le J^{9/5}$,
+\begin{equation}\label{e5}
+ J^{-m}\left|\sum_p A(p)e\big(T\nu\cdot E(p)+b\cdot p\big)\right|
+ \ll J^{-8}.
+\end{equation}
+Put $G=\nu\cdot E$. Divide the path into $B$ consecutive six-step blocks. At a point with at
+least $r$ blocks satisfying $|\Delta|\ge 2J^{-1/1000}$, the Hessian of $G$ has at least $r$
+singular values $\ge J^{-1/1000-o(1)}$. In fact, transport the two second variations of a good
+block to the final state. Their determinant retains size $\ge J^{-1/1000-o(1)}$, and their
+lengths are subpower bounded. One has projection of absolute value at least $J^{-1/1000-o(1)}$
+onto $\nu$. Normalize its parameter vector $V_i$ to length one, which costs at most a subpower.
+Vectors from distinct blocks are orthogonal. Their mixed Hessian entries are zero, since the
+first variation of the state at the end of the earlier block is zero. Here the directions are
+held fixed when taking the Hessian at a point. The restriction is diagonal with entries of the
+indicated absolute size, proving the claim by the min-max characterization of singular values.
+
+The number of grid points on the enlarged support with fewer than $r$ good blocks is at most
+$J^{m-11}$ for large $J$. Indeed each specified bad block costs $J^{-\beta}$ after
+normalization, conditionally on the entire preceding trajectory, by Lemma~\ref{lem:bad}. There
+are at least $B-r+1$ such blocks. The remaining blocks cost at most
+$J^{o(1)}$ each, the number of choices is fixed and $(B-r+1)\beta>12$.
+
+\paragraph{Smooth localization.}
+We localize the smooth sum in \eqref{e5} before separating the exceptional grid points. Use a
+smooth partition into cubes of side comparable to $s=T^{-1/2}$, of bounded overlap. For a center
+$p_c$ meeting the support, Taylor expansion about $p_c$ leaves a remainder in the phase with all
+positive-order derivatives in scaled coordinates bounded by $J^{o(1)}$ after removal of the
+linear term. By Poisson summation on each cube, its contribution after normalization is
+negligible to any fixed power of $J$ unless
+\[
+ \operatorname{dist}_\infty(T\nabla G(p_c)+b,J\mathbb Z^m)
+                      \le J^{1/1000}\sqrt T .
+\]
+Indeed the bound is $O_A(s^m J^{o(1)})$ times the sum over $a\in\mathbb Z^m$ of
+$(1+s|T\nabla G(p_c)+b-Ja|)^{-A}$, with $sJ\ge J^{1/10}$. The same distance on any retained cube
+is at most $2J^{1/1000}\sqrt T$ for large $J$. All grid points in these cubes can be counted
+with bounded multiplicity. Those with fewer than $r$ good blocks have already been bounded.
+
+\paragraph{Volume of the small-gradient region.}
+Cover the remaining grid points by their disjoint mesh cubes of side $1/J$. The distance bound
+persists with 3 in place of 2 since $T/J\le\sqrt T$, and the Hessian still has $r$ singular
+values at least $J^{-2/1000}$. Divide the parameter box into cubes of side $J^{-4/1000}$. In any
+such cube meeting this set one can select $r$ rows and $r$ columns of the Hessian giving a minor
+with least singular value $\gg_m J^{-2/1000}$ at one point. To see this, select $r$ rows from
+the first $r$ left singular vectors with determinant bounded below by a dimensional constant
+using Cauchy--Binet. The selected rows of the original matrix then have $r$ singular values of
+the requisite size. Apply the same selection to their right singular vectors. Throughout the
+cube the derivative of the selected gradient components in those columns varies by
+$J^{-4/1000+o(1)}$. With other variables fixed this map is injective and has inverse Lipschitz
+constant $O_m(J^{2/1000})$ by integrating along segments. The whole cube lies inside the
+extension domain if it meets the relevant mesh cubes.
+
+The selected components of $\nabla G$ are confined to a union of at most
+$J^{o(1)}(1+T/J)^r$ boxes of side $O(J^{1/1000}/\sqrt T)$. Using the inverse Lipschitz bound,
+integrating in the other coordinates and summing the covering cubes bounds the normalized count
+by
+\[
+ J^{o(1)}\left[J^{7/1000}(T^{-1/2}+T^{1/2}/J)\right]^r .
+\]
+Here the subdivision costs only $J^{4r/1000+o(1)}$ because the other $m-r$ lengths cancel. The
+worst exponent is then $600(7/1000-1/40)=-10.8$. This proves \eqref{e5}.
+
+\paragraph{The two sum conditions.}
+To prove \eqref{e4}, majorize the return condition by a constant times
+$\Phi(J^{9/5}(E-z))$ with $\Phi$ nonnegative Schwartz, positive on the unit ball and with
+Fourier transform supported in the unit ball. One may square the modulus of the inverse
+transform of a sufficiently small smooth bump. Fourier inversion costs $J^{-18/5}$ and
+integrates over $|\xi|\le J^{9/5}$. For $|\xi|\le J^{1/20}$ the two sum conditions fix the last
+two parameters and the normalized trivial bound is $J^{-2+o(1)}$. Above that range impose the
+two equalities by integration of
+$e(J\alpha\Sigma_X+J\gamma\Sigma_Y)$ over the unit square and use \eqref{e5}. The result is
+\[
+ \ll J^{-18/5+1/10-2+o(1)}+J^{-8},
+\]
+as required.
+\end{proof}
+
+\section{The averaged matrix bound}\label{sec:trace}
+
+\begin{proposition}\label{prop:trace}
+On the rectangle of \eqref{e1} let $a$ be smooth, compactly supported with all derivatives
+subpower bounded. Let $R=D/J$, let $d$ be a positive integer, and let $b_0,t_0$ be integers with
+$(t_0,d)=1$. Suppose for some fixed $\gamma>0$
+\begin{equation}\label{e6}
+ u-b_0v\equiv0\pmod d,\qquad |u|,|v|\le J^{1+\gamma}
+                     \quad\Longrightarrow\quad u=v=0.
+\end{equation}
+For $r_0\bmod d$ sample $D^{-1/2}a(x,y)e(DS(x,y))$ at
+\[
+ x=(i+t_0r_0/d)/R,\qquad y=(j-t_0b_0r_0/d)/R,\qquad i,j\in\mathbb Z,
+\]
+giving a finite matrix $T_{r_0}$ after deleting zero rows and columns. With the fixed even $m$ in Section~3,
+\begin{equation}\label{e7}
+ \frac1d\sum_{r_0\bmod d}\|T_{r_0}\|_{\rm op}^{m}
+ \le D^{-1/25+o(1)}.
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+Majorize the power by $\operatorname{tr}((TT^*)^{m/2})$. Put $l=m/2$, $x_{l+1}=x_1$ and use
+cyclic indices. After Poisson summation in all $m$ variables the prefactor is $D^{-m/2}R^m$, the
+phase divided by $D$ is
+\begin{equation}\label{e8}
+ \sum_{i=1}^l(S(x_i,y_i)-S(x_{i+1},y_i))
+ -J^{-1}\sum_{i=1}^l(u_i x_i+v_i y_i),
+\end{equation}
+and the amplitude is a product of $a$ and conjugates. The translation average is
+\[
+ \frac1d\sum_{r_0\bmod d}
+ e\left(\frac{t_0r_0}{d}\left(\sum_i u_i-b_0\sum_i v_i\right)\right)
+ =\ind_{d\mid\sum_i u_i-b_0\sum_i v_i},
+\]
+since $(t_0,d)=1$. By integration by parts we can restrict frequencies to $J^{1+o(1)}$
+in size. Since $l$ is fixed, both sums have size at most
+$lJ^{1+o(1)}\le J^{1+\gamma}$ eventually. Thus \eqref{e6} implies
+$\sum u_i=\sum v_i=0$. More explicitly take twice $J$ times the
+sum of one and the largest absolute first derivative of the unshifted phase in \eqref{e8} and integrate in
+the spatial variable paired with a frequency of maximal magnitude in the tail. Each iteration gains $D^{-1+o(1)}$ and inverse powers
+of the frequency divided by $J$ in that tail. The finite dimension permits arbitrary decay.
+
+Set $\zeta=1/(400m)$. Up to a negligible error the integral is bounded by a subpower times the
+volume on which every partial derivative in \eqref{e8} has size $\le 2D^{-1/2+\zeta}$. This
+follows by smooth cutoffs at that threshold and integration by parts in a large derivative,
+gaining $D^{-2\zeta+o(1)}$ per iteration. Fix $(x_1,y_1)$. The successive gradient conditions
+describe the $X,Y$ steps with parameters
+\[
+ -v_1/J,\ u_2/J,\ -v_2/J,\ u_3/J,\ \ldots,\ -v_l/J,\ u_1/J .
+\]
+At each of the first $m-2$ steps the new coordinate has available length at most
+$D^{-1/2+\zeta+o(1)}$, by the lower bound on $|K|$. For all $m$ steps the approximate trajectory
+differs from the exact one by at most $D^{-1/2+\zeta+o(1)}$, by the implicit bounds in
+Section~2. The latter exists on a slightly enlarged rectangle and returns to within $J^{-9/5}$
+since $(19/100)(9/5)<1/2-\zeta$. Apply \eqref{e4} for each fixed start before integrating that
+start. Altogether the bound is
+\[
+ D^{-m/2}R^m D^{-(m-2)/2+(m-2)\zeta+o(1)}
+ J^{m-11/2+o(1)}
+ =D^{-9/200+(m-2)\zeta+o(1)}.
+\]
+Since $(m-2)\zeta<1/200$, this proves \eqref{e7}. Restrictions to subsets of rows and columns
+and multiplication by diagonal matrices of norm at most one preserve the upper bound.
+\end{proof}
+
+\subsection{Derivative orders in the trace argument}\label{sec:budget}
+We record a sufficient finite budget, since a cutoff loss independent
+of the moment order in the last argument could exceed the entire gain.
+With $m$ and $\zeta$ as above, put
+\[
+  A_1=m+20001,\qquad A_2=m+30,\qquad A_3=200m(m+42).
+\]
+Bounds through order $A_3+10$ on the phase and amplitude in
+Proposition~\ref{prop:trace} suffice for the stated power saving.
+All constants here may depend on $m$.
+
+For \eqref{e5} take $A=A_1$ in the Fourier decay estimate. The scaled lattice
+has separation at least one. Summing dyadic shells outside radius
+$J^{1/1000}$ gives $O_m(J^{-(A_1-m)/1000})$ before subpower losses.
+The volume $s^m$ cancels the number of cubes up to such losses.
+Implicit differentiation of the step equations uses at most one
+additional derivative of $S$ per highest derivative of the endpoint.
+For \eqref{e8}, the prefactor times the number of frequencies before gradient
+localization is at most $D^{m/2+o(1)}$. In the maximal-frequency tail
+$A_2$ integrations by parts supply $D^{-A_2+o(1)}$ times a summable
+shell factor of order $2^{(m-A_2)i}$ on shell $i\ge0$.
+On the remaining frequencies split the complement of the small-gradient
+region using a smooth cutoff in each gradient component, taking the
+first component outside the inner cutoff. Differentiating a cutoff
+costs at most $D^{1/2-\zeta+o(1)}$ per derivative. Integration in that
+component $A_3$ times leaves at most
+\[
+              D^{m/2-2\zeta A_3+o(1)}=D^{-21+o(1)}.
+\]
+These integrations need derivatives of the gradient through order
+$A_3$. The implicit maps, cutoff products and the Hessian test all fit
+within the stated budget. No limit in the dimension is taken.
+
+\section{Automorphic inputs and choice of parameters}\label{sec:auto}
+
+We use the approximate functional equation
+\cite[Theorem~5.3 and Proposition~5.4]{IK} and the analytic properties
+of Rankin--Selberg convolutions~\cite{IK,JS}. Our conventions for summation agree
+with \cite[Lemmas~2.4--2.6]{Han}. We give the formulas and their
+classical sources below.
+
+\subsection{Coefficient estimates}
+The Gelbart--Jacquet lift~\cite{GJ} of $f$ to $\GL(3)$ is cuspidal,
+since a dihedral form would have a nontrivial quadratic self-twist,
+impossible at level one. We use the Kim--Sarnak bound
+\cite[Appendix~2]{KS}. For fixed $\delta>0$ we need the positive
+self-convolution of $\operatorname{sym}^2 f$ at $1+\delta$ to be
+$\ll_{\delta,\epsilon} k^\epsilon$. Its conductor is polynomial in
+$k$, its degree is nine and its pole at one is simple. All lengths in
+the coefficient estimates below are bounded by a fixed power of $k$.
+
+Put $Z(s)=L(s,\operatorname{sym}^2 f\times\widetilde{\operatorname{sym}^2 f})$. Its Euler
+logarithm has coefficients $b(p^j)=|\sum_{\alpha}\alpha^j|^2/j\ge0$, where $\alpha$ runs over
+the three local parameters of the lift. The Dirichlet series is nonnegative and converges for
+$\Re s>1$ by the Rankin--Selberg theorem (or Landau's theorem and regularity there). The Euler
+logarithm converges there by positivity and finite Euler products, so there are no zeros in that
+half-plane. For fixed real $\sigma=1+\delta$,
+\[
+ \sum_{n\ge2} b(n)(\log n)n^{-\sigma}=-Z'(\sigma)/Z(\sigma)
+                    \ll_\delta \log(2+k).
+\]
+Indeed $s(s-1)\Lambda_Z(s)$ is entire of order one and symmetric about $1/2$, with zeros in the
+closed critical strip. Its logarithmic derivative has nonnegative real part at $\sigma$, by
+pairing zeros about the center in the Hadamard product. The paired factors have no linear
+exponential by symmetry, and each zero contributes real part $\Re(\sigma-\rho)^{-1}\ge0$,
+including any central zeros. Subtracting the pole factors and the archimedean logarithmic
+derivatives gives the stated inequality by Stirling, since the shifts are imaginary of size
+$O(k)$ with bounded nonnegative real parts. For any fixed $Y>2$, the terms of $\log Z(\sigma)$
+with $n>Y$ therefore contribute $O_\delta(\log(2+k)/\log Y)$, and those up to $Y$ contribute
+$O_{\delta,Y}(1)$ by Kim--Sarnak. Taking $Y$ sufficiently large gives the asserted subpower
+bound.
+
+Write $A(r,n)=\lambda_\pi(r,n)$, $\lambda(n)=\lambda_f(n)$. We use
+\begin{equation}\label{e9}
+ \sum_{r^2n\le Z}|A(r,n)|^2\ll_\pi Z,\qquad
+ \sum_{n\le Z}(|\lambda(n)|^2+|\lambda(n)|^4)\ll_\epsilon Z k^\epsilon.
+\end{equation}
+The first estimate follows by positivity and the simple pole of
+$L(s,\pi\times\widetilde\pi)$, whose Dirichlet series is
+$\zeta(3s)\sum_{r,n}|A(r,n)|^2(r^2n)^{-s}$. It holds also for the
+contragredient, with $A(r,n)$ replaced by $A(n,r)$. This interchange
+will be used whenever the first index occurs to the first power
+in the length condition. For the fourth powers take the Euler product at $1+\delta$. At a prime,
+$\lambda(p)^4\le2+2|\lambda_{\operatorname{sym}^2 f}(p)|^2$. The higher prime powers have
+bounded total contribution by $|\lambda(p^j)|\le(j+1)p^{7j/64}$ and $2(1-28/64)>1$. The
+logarithmic coefficients of the self-convolution are nonnegative squared traces divided by the
+power index. Thus the product is bounded by a constant times $\zeta(1+\delta)^2
+L(1+\delta,\operatorname{sym}^2 f\times\widetilde{\operatorname{sym}^2 f})^2$. Choose $\delta$
+small enough for the lengths in question. Cauchy gives the second powers. In addition, for
+$Y\ge1$,
+\begin{equation}\label{e10}
+ \sum_{n>Y,\ n^2 j\ll L}|A(j,n)|^2\ll_{\pi,\epsilon} k^\epsilon L/Y .
+\end{equation}
+Indeed use $A(j,n)=\sum_{d\mid(j,n)}\mu(d)A(j/d,1)A(1,n/d)$ and Cauchy. On putting $n=da$ the majorant is
+$k^\epsilon L\sum_d d^{-3}\sum_{a>Y/d}|A(1,a)|^2/a^2$.
+By partial summation in \eqref{e9} the inner sum is
+$\ll_\pi\min(1,d/Y)$, proving \eqref{e10}.
+
+\subsection{Choice of a sequence and of the modulus} If the theorem is false, for arbitrarily
+large integers $j$ choose a fixed $\pi_j$ for which the asserted estimate with $\eta=1/j^2$
+fails for some $\varepsilon>0$. For this $j$ there are arbitrarily large $k$ with central value
+of absolute value at least $k^{9/7-1/j^2}$. Put $\delta_j=1/j$, $\epsilon_j=1/j^2$. In each row choose $k$
+sufficiently large to absorb the constants of the classical estimates with loss $O(\epsilon_j)$
+in the exponent, including logarithms. We can require this for all estimates needed in that row,
+including the orders required
+for tails with $D>k^{\epsilon_j}$, the budget in Section~\ref{sec:budget}
+and the first $j$ derivative bounds, by diagonal selection, since the choices of $k$ are
+unbounded for each fixed $\pi_j$. There is no uniformity requirement in $\pi_j$, since the form
+and the differentiation orders are fixed before $k$ is selected.
+In particular all fixed-order smoothness constants below are $k^{o(1)}$. Estimates needed to
+distinguish the zero frequency from the target before taking limits have loss $O(\epsilon_j)$,
+with absolute implied coefficient. Equivalently one can first do the reduction with $j$ fixed
+and then choose a sufficiently large counterexample. Write $\delta=\delta_j$,
+$\epsilon=\epsilon_j$ for this reduction.
+
+The approximate functional equation with smooth dyadic subdivision gives a sum
+\begin{equation}\label{e11}
+ S(N)=\sum_{r,n}A(r,n)\lambda(n)V(r^2n/N),\qquad
+ |S(N)|/\sqrt N\ge k^{9/7-O(\epsilon)},\qquad N\le k^{3+\epsilon}.
+\end{equation}
+Here we allow the contragredient in place of $\pi$. With Hecke
+normalization $A(1,1)=\lambda(1)=1$ the Dirichlet series is
+\[
+ L(s,\pi\times f)=\sum_{r,n\ge1}\frac{A(r,n)\lambda(n)}{(r^2n)^s}
+ \qquad(\Re s>1).
+\]
+Indeed the local Cauchy identity for Schur polynomials pairs the
+partitions $(a+b,a)$ on the two sides. The determinant character
+on the $\GL(2)$ side is trivial, leaving $\lambda(p^b)$ paired with
+$A(p^a,p^b)$ at degree $2a+b$. The six archimedean factors give
+length $k^3$, and the Mellin weight and its rescaled derivatives
+decay faster than any power beyond this length. Use \eqref{e9} to discard the tail
+and absorb $n^{-1/2}r^{-1}\sqrt N$ into the weight, supported on $[1,2]$. Cauchy and \eqref{e9}
+give $|S(N)|\ll k^{O(\epsilon)}N$, so
+\[
+ N\ge k^{18/7-O(\epsilon)},\qquad
+ Q=\sqrt N\, k^{-5/14+\delta}.
+\]
+The choice gives
+\begin{equation}\label{e12}
+ N/Q^{3/2}\le k^{9/7-3\delta/2+O(\epsilon)},\qquad
+ k^2 Q^2/N=k^{9/7+2\delta}.
+\end{equation}
+The two bounds require different precision. In the first we must retain
+the gain $3/(2j)$ against losses $O(j^{-2})$ until the zero frequency
+has been discarded. In the second the excess $2/j$ tends to zero.
+Once the zero frequency is removed, any fixed positive power saving
+on the remaining candidate blocks suffices, even with $k^{o(1)}$ losses.
+
+\subsection{The scaled delta identity}
+
+Choose smooth nonnegative $\omega$ supported inside $(1/2,1)$ with integral one, and smooth
+$\chi$ supported inside $(-1/2,1/2)$ equal to one near zero. Write
+\[
+ \begin{gathered}
+ \eta_0(T)=T^{-1}\sum_{i\ge1}\omega(i/T),\qquad
+ h_0(u,y)=\sum_{i\ge1}\frac{\omega(ui)-\omega(|y|/(ui))}{ui},\\
+ g(u,x)=\int_{\R}\chi(y)h_0(u,y)e(-xy/u)\,dy .
+ \end{gathered}
+\]
+With $c_c(b)=\sum_{a\bmod c}^*e(ab/c)$, we obtain the scaled identity of \cite[Lemma~2.10]{Han}
+\[
+ \eta_0(T)\ind_{b=0}=\frac1T\sum_{c\le T}\frac1c
+ \sum_{a\bmod c}^*e(ab/c)\int g(c/T,x)e(bx/(cT))\,dx .
+\]
+Fourier inversion gives $(c/T)\chi(b/T^2)h_0(c/T,b/T^2)$ for
+the integral. On the support of $\chi$ both summands defining $h_0$
+vanish for $u\ge1$, so we can extend the $c$ sum. Grouping by $v=ci$
+and using $\sum_{c\mid v}c_c(b)=v\ind_{v\mid b}$ reduces the right
+side to
+\[
+ \frac{\chi(b/T^2)}{T}\sum_{\substack{v\ge1\\v\mid b}}
+       \bigl(\omega(v/T)-\omega(|b|/(vT))\bigr).
+\]
+For $b\ne0$ the complementary divisors cancel. For $b=0$ all positive
+integers divide $b$ and the second summand vanishes. The support in $u$ ends strictly before 1.
+For the derivative bounds, $u h_0(u,ut)$ is the difference of $\sum_i\omega(ui)/i$ and
+$\sum_i\omega(|t|/i)/i$. By Poisson summation both have the same constant integral up to rapidly
+decreasing errors in $1/u$ and $|t|$, respectively, also after logarithmic differentiation. For
+the second sum use the test function $\omega(1/v)/v$ on $v>0$. On the support of $\chi(ut)$ this
+gives uniform Schwartz bounds in $t$ for $u\chi(ut)h_0(u,ut)$ and its logarithmic $u$
+derivatives, also for bounded $t$ by direct differentiation. Fourier transformation gives the
+corresponding bounds in $x$. Also $1-\eta_0(T)\ll\min(1,T^{-2})$.
+
+Inserting $\eta_0(Q/r)$ into \eqref{e11} costs $\ll k^{O(\epsilon)} N/Q$ before normalization.
+In fact the Hecke relation used in \eqref{e10} and \eqref{e9} bound the absolute sum at $r$ by
+$k^{O(\epsilon)}(N/r^2)\sum_{d\mid r}|A(r/d,1)|/\sqrt d$.
+Sum at $r=da$ using $\sum_a |A(a,1)|a^{-2}\min(1,a^2/T^2)\ll_\pi1/T$ by \eqref{e9}.
+
+\subsection{Voronoi summation and the complete sum}
+For $\GL(3)$ we use Miller--Schmid~\cite{MS} in the form of
+Goldfeld--Li~\cite{GL} and Blomer~\cite[Lemma~3]{Blomer}. For the
+Maass form on $\GL(2)$ see \cite[Appendix~A]{KMV} and
+\cite[(1.12), (1.15)]{MS}.
+To specify the standard summation inputs fully, for test functions $F,G$ of compact support in
+the positive reals and $(d,c)=1$ the formulas used here are
+\[
+ \sum_l A(r,l)e(l\bar d/c)F(l)
+ =\frac{c\pi^{3/2}}2\sum_{\sigma=\pm1}\sum_{n\mid cr}\sum_{j'\ge1}
+ \frac{A(j',n)}{nj'} S(rd,\sigma j';cr/n)
+ \Psi^\sigma_F(n^2j'/(c^3r)),
+\]
+\[
+ \sum_l\lambda(l)e(ld/c)G(l)=c\sum_{\tau=\pm1}\sum_{m'\ge1}
+ \frac{\lambda(m')}{m'}e(-\tau\bar d m'/c)\,G^\tau_G(m'/c^2).
+\]
+Here $S(a,b;c)=\sum_{v\bmod c}^*e((av+b\bar v)/c)$ and $\epsilon_f$ is the parity sign of $f$. A
+bar in an additive
+character denotes an inverse modulo the indicated modulus. We take the
+unit class modulo one to contribute the trivial character. For the three fixed Langlands shifts
+$\alpha_j$ in the convention of \cite[(2.13)]{Han}, put
+\[
+ C_d(s)=\prod_{j=1}^3\frac{\Gamma((s+d+\alpha_j)/2)}
+                             {\Gamma((1-s+d-\alpha_j)/2)},\qquad
+ B_d(s)=\prod_{\pm}\frac{\Gamma((1+s+d\pm ik)/2)}
+                             {\Gamma((-s+d\pm ik)/2)} .
+\]
+Then $\gamma_3^\sigma=C_0+\sigma C_1/i$ and $\gamma_2^\tau=B_0-\tau B_1$. For $\widetilde
+F(s)=\int_0^\infty F(y)y^s\,dy/y$ the transforms are
+\[
+ \begin{aligned}
+ \Psi_F^\sigma(z)&=\frac{z}{2\pi i}\int_{(1)}
+  (\pi^3z)^{-s}\gamma_3^\sigma(s)\widetilde F(1-s)\,ds,\\
+ G_G^\tau(z)&=\frac{\epsilon_f^{(1-\tau)/2}}{4\pi^2 i}\int_{(1)}
+  (\pi^2z)^{-s}\gamma_2^\tau(s)\widetilde G(-s)\,ds .
+ \end{aligned}
+\]
+The symbols $B_d,C_d$ for gamma products are local to these formulas.
+By the classical $\GL(3)$ Hankel expansion
+\cite[Lemma~6.1]{Li}, \cite[Lemma~6]{Blomer}, for $F$ supported on $[N,2N]$, the main terms of
+$\Psi^\sigma_F(z)$ have the form $c_{\sigma,l} z\int F(y)(zy)^{-l/3}e(\sigma3(zy)^{1/3})\,dy$
+for $1\le l\le L_0$, with error $\ll_{\pi,L_0}(zN)^{1-L_0/3}\|F\|_\infty$ for $zN$ large. This
+form uses the expansion of the kernel before integration against the oscillatory test.
+
+To apply the delta identity, let $l_2,l_3$ denote the original inner
+indices for $f,\pi$, respectively. Take $b=l_2-l_3$, $T=Q/r$ and
+insert $W(r^2l_2/N)$ with $W\in C_c^\infty((0,\infty))$ equal to one
+on $[1,2]$. Before summation the two tests are
+\[
+ V(r^2 l_3/N)e(-x r^2 l_3/(qQ)),\qquad
+ W(r^2 l_2/N)e(x r^2 l_2/(qQ)),\qquad q=cr.
+\] Apply both Voronoi
+formulas and group by $q=cr$. In each sign choice $\sigma,\tau=\pm1$ the resulting expression, up to fixed constants and parity signs, is
+\begin{equation}\label{e13}
+ \frac1Q\sum_{q\le Q}q\sum_{n\mid q}\sum_{j',m'\ge1}
+ \frac{A(j',n)\lambda(m')}{n j'm'}\mathcal C
+ \int g(q/Q,x)\Psi^\sigma(n^2j'/q^3)G^\tau(m'/q^2)\,dx,
+\end{equation}
+where the two tests are $V(y/N)e(-xy/(qQ))$ and $W(y/N)e(xy/(qQ))$.
+In fact the Voronoi prefactors are each proportional to $c$, the delta prefactor is $r/(cQ)$,
+and rescaling $y$ by $r^2$ puts both transforms at the stated arguments. The residues $r\bar
+a\bmod q$ cover all residues $b\bmod q$ once, since $r=(b,q)$
+determines $c=q/r$ and the unit $\bar a\bmod c$ is then $b/r$. Summing $S(-b,\sigma j';q/n)e(-\tau bm'/q)$ over
+$b$, orthogonality in the opened Kloosterman sum forces its unit $v$ to satisfy $nv=-\tau
+m'\bmod q$. Thus
+\[
+ \mathcal C=q\ind_{(m',q)=n}\,
+ e\big(-\sigma\tau j'\overline{m'/n}/(q/n)\big),
+\]
+with the exponential used only on the indicated support. This recovers \cite[Proposition~4.1]{Han}.
+
+Split $q\asymp P\le Q$, $x=uX\xi$, $u=\pm1,\ \xi\asymp1$ by smooth partitions. Write
+\begin{equation}\label{e14}
+ D=\frac{NX}{PQ},\quad L=\frac{N^2X^3}{Q^3},\quad
+ M=\frac{P^2 k^2}{N},\quad H=\frac MP,\quad
+ U_*=\frac{DP^2}L=\frac{PQ^2}{NX^2}.
+\end{equation}
+Use $k^{-100}\le X\le k^\epsilon$ with endpoints adjustable by fixed factors. The discarded
+tails are negligible by the Schwartz bounds above and the polynomial estimates below (one may
+increase 100). There are $O((\log k)^2)$ pairs of scales. Denote the expression on a block by
+$\mathcal S$.
+
+\subsection{Analysis of the transforms}
+
+We track the dependence on $Q$ in the transform analysis
+of \cite[Sections~5 and~8]{Han}.
+
+On $\Re s=b\ge1$ the gamma ratios defined above are respectively
+$\ll_{\pi,b}(1+|\Im s|)^{3b-3/2}$ and
+$\ll_b(1+k+|\Im s|)^{2b+1}$ by Stirling. The scaled test transforms decay to any order in $|\Im
+s|/(1+D)$ by integration by parts. Shifting right thus truncates, with arbitrarily small
+inverse-power error, to
+\begin{equation}\label{e15}
+ n^2j'\ll k^\epsilon P^3(1+D)^3/N,\qquad
+ m'\ll k^\epsilon P^2(k^2+D^2)/N.
+\end{equation}
+This also gives a fixed polynomial majorant before the $x$ truncation by using a fixed
+sufficiently large $b$ in both transforms and \eqref{e9}.
+
+\paragraph{Small oscillation.}
+For $D\le k^\epsilon$, shifting instead to $1/2,-1/2$ gives $|\Psi|\ll k^{O(\epsilon)}$ and
+$|G|\ll k^{1+O(\epsilon)}$ on \eqref{e15}, since the ratios on these lines have bounded modulus.
+Then
+\[
+ |\mathcal S|/\sqrt N\ll k^{1+O(\epsilon)}
+       P^3 X/(Q\sqrt N)\ll k^{1+O(\epsilon)}Q^4/N^{3/2}.
+\]
+Here $\sum_{j'\le k^C}|A(j',n)|/j'\ll_\pi k^{O(\epsilon)} n$ follows by dyadic Cauchy and
+\eqref{e9}, and the $m'$ sum is bounded similarly. The last exponent is at most
+$15/14+4\delta+O(\epsilon)$.
+
+\paragraph{The first two stationary points.}
+For $D> k^\epsilon$ put $t=n^2j'$, $B_0=(Nt)^{1/3}/q$, $C_0=NX/(qQ)$. The $\GL(3)$ transform is
+negligible unless $B_0\asymp D$ and the oscillation sign agrees with $u$, so $t\asymp L$. To see
+this, for $B_0$ small compared with $D$ one may localize the Mellin frequency $\tau'$ to
+$-u\tau'\asymp D$ by integration by parts in the test. Stirling there gives phase derivative in
+$\tau'$ equal, in radians, to $\log((|\tau'|/(2\pi B_0))^3)$ plus the bounded test logarithm
+(using the scaled test variable). Thus when $B_0\ll D$ with sufficiently small constant the
+integral decays to every order by parts, with amplitudes of polynomial size and derivatives on
+scale $D$.
+
+For $B_0$ at least a fixed multiple of $D$, the standard Hankel expansion of \cite{Li,Blomer}
+gives oscillations $e(\pm3 B_0 v^{1/3}-u C_0\xi v)$ at $v\asymp1$, leading amplitude $O(B_0^2)$
+and successive inverse powers of $B_0$. The opposite sign and $B_0\gg D$ are nonstationary. At
+the critical point $v=(B_0/(C_0\xi))^{3/2}$ the phase is $2u B_0^{3/2}(C_0\xi)^{-1/2}$ and the
+second derivative has size $D$.
+
+A second stationary phase in $\xi$ after bringing the $\GL(2)$ test inside has critical point
+$(B_0/C_0)(y/N)^{-2/3}$, second derivative of size $D$, and phase $3uB_0(y/N)^{1/3}$. Hence the
+integrated input to $G^\tau$ is
+\[
+ C_0 a(t/L,y/N,q/P)e(3uB_0(y/N)^{1/3}).
+\]
+All such amplitudes are smooth on fixed compact positive ranges with bounded derivatives in
+scaled variables (constants may depend on the fixed form). At these stationary phase steps the
+phases divided by their large parameters have bounded derivatives and second derivatives bounded
+away from zero on the relevant intervals. The smooth parameter form follows by the local
+quadratic change of variable about the critical point and integration by parts off it, taking as
+many terms as needed. Errors can be made arbitrarily small with any prescribed finite number of
+derivatives, absorbing polynomial differentiation losses by extra expansion terms. The Mellin
+bounds above then absorb errors in the subsequent transform.
+
+\paragraph{The remaining Mellin integral.}
+On a dyadic block $m'\asymp M_0$ define the normalized kernel $\mathcal K$ to be $G^\tau$ on
+this last test \emph{without} $C_0$, divided by $\sqrt{Nm'}/q$, with smooth bounded factors in
+$t/L,q/P,m'/M_0$ permitted. The $\GL(2)$ Mellin integral on $-1/2+i\tau'$ uses the combination
+$R_{1/4}\mp R_{3/4}$ with
+\[
+ R_b=\prod_{\pm}\frac{\Gamma(b+i(\tau'\pm k)/2)}{\Gamma(b-i(\tau'\pm k)/2)} .
+\]
+The inner Mellin phase after $y=Nv^3$ is $3uB_0v-3\tau'\log v/(2\pi)$ in cycles. Stationary
+phase at $u\tau'/(2\pi B_0)$ gives
+\begin{equation}\label{e16}
+ \mathcal K=D^{-1/2}\int_{u\tau'\asymp D}
+       (t/(m'q))^{i\tau'} a_1(t/L,u\tau'/D,m'/M_0,q/P)
+                  w(\tau')\,d\tau',\quad |w|\ll1.
+\end{equation}
+Indeed the critical phase in radians is $-3\tau'\log(u\tau'/(2\pi e B_0))$, and
+$B_0^3/(Nm'/q^2)=t/(m'q)$. The remaining powers of modulus one and gamma combination are in $w$.
+Throughout, negligible errors are omitted.
+
+\paragraph{The range below the spectral parameter.}
+If $k^\epsilon<D< k^{1-\epsilon}$, reflection gives \[
+ \frac{R_{3/4}}{R_{1/4}}
+ =\frac{\cosh\pi k+i\sinh\pi\tau'}{\cosh\pi k-i\sinh\pi\tau'}.
+\]
+Since $|\tau'|\ll D=o(k)$ in this range, the difference of the two
+gamma products is exponentially small. Only their sum survives. Stirling gives, in
+radians with $r=u\tau'>0$, the phase
+\[
+ u\left\{r\log\frac{2\pi B_0^3(k^2-r^2)}{(Nm'/q^2)r^3}
+             +r+k\log\frac{k+r}{k-r}\right\}.
+\]
+Its derivative is $u$ times the displayed logarithm multiplying $r$, and its second derivative
+has absolute value $3/r+2r/(k^2-r^2)\asymp 1/D$. The critical equation is
+\[
+               r^3=\frac{2\pi t}{m'q}(k^2-r^2).
+\]
+Thus $m'\asymp M$ is necessary, and stationary phase cancels the normalization in \eqref{e16},
+giving $\mathcal K=a_2 e(u\mathcal H(t;m',q))$, where
+\begin{equation}\label{e17}
+ \mathcal H(t;m',q)=\frac{k}{2\pi}f_0(\Lambda/k),\quad
+ \Lambda=(2\pi k^2t/(m'q))^{1/3},\quad
+ f_0(w)=z+2\operatorname{artanh}z,\quad z=w(1-z^2)^{1/3}.
+\end{equation}
+The root $0<z<1$ for $w>0$ is unique. It extends analytically to zero, and $f_0(w)=3w+O(w^3)$ there with the
+differentiated Taylor bounds. We may combine boundedly many $m'$ blocks at this scale. In the
+complementary large-$D$ case \eqref{e16} gives
+$\int W_0(v)|\mathcal K(v)|^2\,dv\ll1$ for a fixed smooth majorant, since opening the square
+gives a factor $\ll(1+|\tau'-\tau''|)^{-2}$ by parts in $v=t/L$. This proves the transform
+assertions used below.
+
+\section{Poisson summation and localization}\label{sec:poisson}
+
+We now assume $D>k^\epsilon$. We call $D<k^{1-\epsilon}$ the medium
+range and $D\ge k^{1-\epsilon}$ the large range. Retain the notation
+$\mathcal S$ for one further smooth subdivision $m'\asymp M_0$,
+where $M_0=M$ in the medium range. Write $q=nv$, $m'=ns$ with $(s,v)=1$. We keep all $v$ together. This avoids a subdivision at the
+primes dividing $n$ in \cite[Section~6]{Han}. Let $E_n=\sum_{s\asymp M_0/n}|\lambda(ns)|^2$.
+Then $\sum_n E_n\ll k^{O(\epsilon)} M_0$ by divisor counting. Let $W_0$ be nonnegative, smooth
+and one on the kernel support. By \eqref{e13}, Cauchy and \eqref{e9},
+\begin{equation}\label{e18}
+ \frac{|\mathcal S|}{\sqrt N}
+ \ll k^{O(\epsilon)}\frac{\sqrt X}{P\sqrt{Q M_0}}
+                  \left(\sum_n n^2\Omega_n\right)^{1/2},
+\end{equation}
+\[
+ \Omega_n=\sum_{j'} W_0(n^2 j'/L)
+ \left|\sum_{v,s:(v,s)=1} q\lambda(ns)
+     e(\sigma_0 j'\bar s/v)\mathcal K(n^2j'/L;ns,q)\right|^2 .
+\]
+Here $\sigma_0=\pm1$ and smooth factors have been included in $\mathcal K$. Indeed, retaining
+the $q$ from $\mathcal C$ in the inner sum, the outer weight in \eqref{e13} after normalization
+is, up to smooth factors,
+\[
+ \frac{X}{Q\sqrt N}\frac{q}{n j'm'}\frac{NX}{qQ}\frac{\sqrt{Nm'}}q
+ =\frac{NX^2}{Q^2q n j'\sqrt{m'}}
+ \asymp n\frac{NX^2}{P Q^2 L\sqrt{M_0}} .
+\]
+Applying Cauchy in $(n,j')$ supplies $\sqrt L$ by \eqref{e9}, giving \eqref{e18}. For a subset
+of $n$ the right side of \eqref{e18} can be multiplied by
+$(L^{-1}\sum_{n\ {\rm in\ subset},\,n^2 j'\asymp L}|A(j',n)|^2)^{1/2}$ up to the same harmless factors.
+
+Poisson summation in $j'$ after opening the square gives terms
+\begin{equation}\label{e19}
+ \begin{gathered}
+ qq'\lambda(ns)\overline{\lambda(ns')}\frac{L}{n^2}
+ \int W_0(\xi)\mathcal K(\xi;ns,q)
+ \overline{\mathcal K(\xi;ns',q')}\,e(-\sigma_0 hL\xi/(qq'))\,d\xi,\\
+ h+v'\bar s-v\bar s'\equiv0\pmod{vv'}.
+ \end{gathered}
+\end{equation}
+Indeed, if $A=v'\bar s-v\bar s'$ and $l$ is the integer Poisson
+frequency, then $h=\sigma_0 l vv'-A$. This argument allows common
+factors of $v$ and $v'$. In the medium range the integral is negligible for $|h|\gg U_*$ by
+parts using \eqref{e17}, with decay in $|h|/U_*$. In the large range the same truncation follows
+from \eqref{e16} by integrating in $\xi$ first, since $|\tau'-\tau''|\ll D$.
+
+For later comparisons of nearby phases, write
+$\Lambda=a\xi^{1/3}$ in \eqref{e17}, with $a\asymp D$. Differentiating
+$k f_0(a\xi^{1/3}/k)$ first in $a$ and then once or twice in $\xi$
+gives, respectively,
+\[
+   \xi^{-2/3}+O((D/k)^2),\qquad
+   -\tfrac23\xi^{-5/3}+O((D/k)^2).
+\]
+The errors are uniform on the compact positive support. Thus differences
+of these phase derivatives are controlled on the scale of the difference
+of the two $a$'s even when that difference is arbitrarily small.
+\paragraph{Zero frequency.}
+For $h=0$, equality of reduced fractions modulo one gives $q=q'$ and $ns\equiv ns'\pmod q$. In
+the medium range \eqref{e17} shows that the phase derivative has size $\asymp D|ns-ns'|/M$, and
+higher derivatives are bounded by a constant times that size by the mean value theorem applied
+to the analytic expansion. Hence the number of choices of $s'$ at fixed $s,q$ is $O(1+k^\epsilon
+M/(DP))$ up to negligible tails. In the large range use $O(1+M_0/P)$ and the integral mean
+square following \eqref{e17}. Bounding the paired coefficients by half the sum of their squares,
+the zero contribution to \eqref{e18} is at most
+\begin{equation}\label{e20}
+ k^{O(\epsilon)}\frac{NX^2}{Q^2}
+ \begin{cases}
+ \sqrt{P+M/D},& k^\epsilon<D<k^{1-\epsilon},\\
+ \sqrt{P+M_0},& D\ge k^{1-\epsilon}.
+ \end{cases}
+\end{equation}
+Indeed there are $O(P/n)$ moduli at $n$, and $XPL/Q=N^2 X^4P/Q^4$. In the first case $M/(DQ)\le
+k^2Q^3/(N^2 X)$ and $k^2 Q^3/N^2\le k^{-5/14+3\delta+O(\epsilon)}$. In the second case
+\eqref{e15} gives
+$P\le k^{O(\epsilon)}N/(Qk)$ and $M_0\ll k^{O(\epsilon)}N/Q^2\ll k^{O(\epsilon)}Q$.
+Thus \eqref{e20} is $\ll k^{O(\epsilon)}N/Q^{3/2}$.
+
+\paragraph{Nonzero frequencies.}
+For $h\ne0$, at fixed $s,h$ the number of $(v,v',s')$ is
+$\ll k^{O(\epsilon)}(P+M_0)/n$. Indeed $v'\equiv-hs\bmod v$ gives boundedly many choices per
+$v$, and $(h,v)=(v,v')=(h,v')$ by the two reduced congruences. Thus $s'$ lies in one class
+modulo $v'/(h,v)$, and $\sum_{v\asymp P/n}(h,v)\ll(P/n)\tau(|h|)$. The same bound applies with
+the two sides reversed.
+
+To specify how contributions are measured, denote by $\Omega_n(I)$ the
+sum \eqref{e19} over a set $I$ of frequencies, including all pairs of indices. Use
+$\sum_{n\asymp Y} n^2|\Omega_n(I)|$ under the square root in \eqref{e18}, retaining the
+coefficient factor for that range of $n$. This is an upper bound for the corresponding term
+after the triangle inequality and $\sqrt{a+b}\le\sqrt a+\sqrt b$ for nonnegative $a,b$. No
+positivity of an individual frequency is assumed. The count just proved gives for a fixed
+nonzero $h$
+\[
+ |\Omega_n(\{h\})|\ll k^{O(\epsilon)}
+ \frac{P^2 L}{n^2}E_n\frac{P+M_0}{n}
+       \sup\left|\int\cdots\,d\xi\right|,
+\]
+where the integral is the one in \eqref{e19}. The large-range integral in \eqref{e19} is
+bounded, so summing over $O(U_*)$ nonzero frequencies in \eqref{e18} gives at most
+\[
+ k^{O(\epsilon)} P\sqrt{X(P+M_0)D/Q}
+       \ll k^{O(\epsilon)}N/Q^{3/2}.
+\]
+Here $P(P+M_0)\ll k^{O(\epsilon)} N/Q$ by the preceding bounds and $N\le Q k^2$, $N\le kQ^2$ for
+large $j$ in \eqref{e11}.
+
+In the medium range the integral is
+$\ll\min(1,(|h|L/P^2)^{-1/2})$.
+Indeed if the difference of the two $\Lambda$ at $\xi=1$ is much smaller than $|h|L/P^2$,
+integrate by parts. Otherwise the absolute second derivative is comparable to the absolute
+difference of the $\Lambda$ by \eqref{e17}, so use the second derivative test. Summing the
+second bound on the integrals costs $O(P^2\sqrt D/L)$. With the same count, \eqref{e18} gives at
+most
+\begin{equation}\label{e21}
+ k^{O(\epsilon)}P\sqrt{X(P+M)/Q}\,D^{1/4}
+ \ll k^{O(\epsilon)}\left(
+ \frac{kP^{7/4}X^{3/4}}{N^{1/4}Q^{3/4}}
+ +\frac{N^{1/4}P^{5/4}X^{3/4}}{Q^{3/4}}\right).
+\end{equation}
+The two terms before the factors in $P/Q,X$ are bounded by $k^{39/28+\delta+O(\epsilon)}$ and
+$k^{37/28+\delta/2+O(\epsilon)}$. Consequently either $P\le Q k^{-1/12}$ or $X\le k^{-3/20}$
+gives a fixed power improvement over $9/7$ for large $j$. In view of
+\eqref{e11}, \eqref{e12} and \eqref{e20} every possible failure must come from
+\begin{equation}\label{e22}
+ P>Q k^{-1/12},\qquad X> k^{-3/20}.
+\end{equation}
+Here $D$ lies between $k^{79/140-o(1)}$ and $k^{67/84+o(1)}$, $H\ge k^{5/84-o(1)}$ and $U_*\ge
+k^{5/42-o(1)}$. In particular this is within the medium range. From now on subpower losses
+suffice, since the zero frequency has already been separated with the stronger precision in
+\eqref{e12}.
+
+\subsection{The determinant-one parametrization}
+
+On a dyadic block $|h|\asymp U$, $1\le U\ll U_*$, the congruence in \eqref{e19} is equivalent to
+\[
+ a=(hs+v')/v,\qquad b=(hs'-v)/v',\qquad c=(ab+1)/h
+       \quad\text{all integral}.
+\]
+The first two follow by reduction. For the third, expanding gives
+\[
+ c=\frac{hss'+v's'-vs}{vv'}.
+\]
+The numerator is divisible by $vv'$ by the original congruence
+multiplied by $ss'$. Conversely,
+\[
+ (s',v')=(-bs+cv,-hs+av),\qquad hc-ab=1.
+\]
+If $rs-wv=1$ then $(ar-hw)s'-(cr-bw)v'=1$ and $v(ar-hw)-v'r=h$, giving the original congruence.
+Thus primitivity is preserved. The variables are reconstructed by
+\begin{equation}\label{e23}
+ v=(bs+s')/c,\quad v'=(as'-s)/c,\qquad s'\equiv-bs\pmod{|c|}.
+\end{equation}
+All three of $a,b,c$ have the sign of $h$, with $|a|,|b|\asymp HU,\ |c|\asymp H^2U$ since
+$s/v,s'/v'\asymp H\to\infty$. There are $O(H^2U^2)$ triples $(h,a,b)$ since $b$ lies in one
+class modulo $|h|$ at fixed $h,a$.
+
+\paragraph{The phase after parametrization.}
+For each triple divide its contribution by $P^2 L/n^2$, put $x=ns/M,\ y=ns'/M,\ w=\log(y/x)$,
+and change $\xi=(qq'/P^2)z$. The ratios $q/P=Hx(b+e^w)/c,\ q'/P=Hx(a e^w-1)/c$ have bounded
+derivatives on the positive compact support. Thus we have a smooth kernel
+\[
+ T(x,y)=\int A_0(z,x,y)e(D\phi(z,w))\,dz,
+\]
+where, after a possible conjugation,
+\[
+ \phi(z,w)=3 B(w) z^{1/3}-\lambda_0 z+E(z,w),\qquad
+ B(w)=A_1e^{w/3}-A_2e^{-w/3},
+\]
+\begin{equation}\label{e24}
+\begin{gathered}
+ A_1=\frac{(2\pi k^2 L a/(P^2c))^{1/3}}{2\pi D},\qquad
+ A_2=\frac{(2\pi k^2 L b/(P^2c))^{1/3}}{2\pi D},\\
+ \lambda_0=\pm h/U_*,\qquad
+ E=O_{C^j}\big((HU)^{-1}+D^2/k^2\big).
+\end{gathered}
+\end{equation}
+Here $A_i\asymp1$, and the notation for $E$ bounds every fixed derivative. Indeed the two cube
+roots in \eqref{e17} have extra factors $(1-e^{-w}/a)^{1/3}$ and $(1+e^w/b)^{1/3}$, by
+\eqref{e23}. This calculation keeps the error in the phase even when $DE$ is large.
+
+\paragraph{The coarse estimate.}
+We first prove the progression estimate corresponding to \cite[(7.9)]{Han}
+\begin{equation}\label{e25}
+ \left|\sum_{s,s'}^{*}\lambda(ns)\overline{\lambda(ns')}T(x,y)\right|
+ \le k^{o(1)}(1+M/(n|c|D)) E_n,
+\end{equation}
+where the star imposes \eqref{e23} and $(s,v)=1$. The kernel is evaluated at $(ns/M,ns'/M)$, and
+$E_n$ covers the projections of its support on both axes. Smooth support imposes all size
+restrictions. Primitivity is removed by
+\begin{equation}\label{e26}
+ \ind_{(s,v)=1}
+ =\sum_{d\mid(s,s')}\frac{\mu(d)}d\sum_{i\bmod d}e(iv/d).
+\end{equation}
+This holds because a divisor of $s,v$ divides $s'$ and the additive character enforces $d\mid
+v$. Each exponential separates by \eqref{e23}. At any fixed paired residue the sum of products
+of the two restricted coefficient norms over $d$ is at most $k^{o(1)}$ times their unrestricted
+product by Cauchy and the divisor bound. This reasoning will also apply to \eqref{e7}.
+
+For \eqref{e25}, separate $\log x$ in the amplitude by Fourier inversion at rapidly decreasing
+cost, keeping $w$ fixed. The Fourier transform in $w$ of the remaining kernel is bounded by
+$k^{o(1)} D^{-1}(1+(t'/D)^2)^{-1}$. In fact the determinant in $(z,w)$ for the leading phase is
+$-(2 B(w)^2+(A_1e^{w/3}+A_2e^{-w/3})^2)/(9 z^{4/3})$,
+bounded away from zero, and the perturbation is small in every fixed derivative. For $|t'|\ll
+D$, cover by boundedly many small patches where the gradient is bi-Lipschitz. The set on which the gradient of the linearly shifted normalized
+phase has size at most $D^{-1/2}$ has area $O(D^{-1})$. On
+dyadic gradient sizes $s_0>D^{-1/2}$ the area is $O(s_0^2)$ and integration by parts gains $(D
+s_0^2)^{-2}$ with smooth cutoffs. For larger $|t'|$ integrate twice in $w$. Fourier inversion
+and Cauchy in the two Dirichlet polynomials along paired residue classes now give \eqref{e25}.
+Explicitly the weight $D^{-1}(1+(t'/D)^2)^{-1}$ transforms to $\pi e^{-D|\log(s_1/s_2)|}$ with
+radian frequency convention. Its sum in one progression at fixed $s_1$ is $\ll1+M/(n|c|D)$ by a
+geometric series. The map of residues is a permutation because $(b,c)=1$.
+
+\subsection{Localization of the large terms}
+
+For $I=\{h:|h|\asymp U\}$, summing \eqref{e25} over the triples gives
+\[
+ n^2|\Omega_n(I)|\le k^{o(1)}P^2 L E_n
+                 \left(H^2U^2+\frac{MU}{nD}\right).
+\]
+Using $\sum E_n\le k^{o(1)}M$ in \eqref{e18} and $\sqrt{XL/Q}=NX^2/Q^2$, the bound for each nonzero block is
+\begin{equation}\label{e27}
+ k^{o(1)}\frac{NX^2}{Q^2}
+      \left(HU+\sqrt{MU/D}\right).
+\end{equation}
+At $U=U_*$ the two terms including the outer factor are $k^2 P^2/N$ and $k P^2\sqrt X/\sqrt{NQ}$
+respectively. The latter is at most $k^{17/14+o(1)}$. The former is at most $k^{9/7+o(1)}$.
+Dyadically separate $n\asymp Y$ before \eqref{e18} and retain $Y^{-1/2}$ by \eqref{e10}. In view
+of the lower bound \eqref{e11}, the zero-frequency margin and the logarithmic number of blocks,
+some nonzero block whose upper-bound contribution from \eqref{e18}, using the actual
+$|\Omega_n(I)|$ and the coefficient factor, is at least $k^{9/7-o(1)}$ must satisfy
+\begin{equation}\label{e28}
+ P/Q=k^{-o(1)},\qquad U/U_*=k^{-o(1)},\qquad Y=k^{o(1)}.
+\end{equation}
+Here and below two-sided subpower notation for ratios allows fixed constants. For example each
+of the first two ratios costs a positive power in the first term of \eqref{e27} if it is
+polynomially small, and the tail factor does the same for polynomially large $Y$. The zero
+contribution after subdivision can be summed using \eqref{e20} at cost at most logarithmic,
+already absorbed in $k^{O(\epsilon)}$.
+
+\section{Application of the trace estimate}\label{sec:finish}
+
+Work along \eqref{e28}. Uniformly on this range, writing $d=|c|$, $R_0=M/(nd)$, we have
+\begin{equation}\label{e29}
+ \begin{aligned}
+ &k^{79/140-o(1)}\le D\le k^{5/7+o(1)},\qquad
+ H\ge k^{1/7-o(1)},\\
+ &R_0=k^{o(1)}\frac{N^2 X^2}{Q^3 k^2}
+       \ge k^{2/35-o(1)},\qquad
+ \frac D{R_0}=k^{o(1)}\frac{k^2Q}{NX}\ge k^{1/7-o(1)} .
+ \end{aligned}
+\end{equation}
+These follow by substituting \eqref{e14} and using $18/7-o(1)\le\log_k N\le3+o(1)$,
+$k^{-3/20}\le X\le k^{o(1)}$. In \eqref{e24} the error with each fixed derivative is at most
+$k^{-1/7+o(1)}$, and $|\lambda_0|$ has subpower size in both directions.
+
+\subsection{The exact critical value}
+
+On the support in $z$, bounded away from zero and infinity, the critical point for the phase
+without $E$ is $z_0=(B/\lambda_0)^{3/2}$ if $B/\lambda_0>0$. Insert a smooth cutoff to
+$B/\lambda_0$ in a fixed compact positive interval, equal to one on a neighborhood of all
+$z^{2/3}$ on the support. The discarded portion is negligible by parts, since the first
+derivative is bounded below in absolute value by a constant times $|\lambda_0|$. On the retained
+region the second derivative of the unperturbed phase has constant sign and size comparable to
+$|\lambda_0|$ on a fixed enlarged $z$ interval containing all candidate critical points in its
+interior. The exact phase has a unique critical point $z_*$ there and
+$z_*-z_0=O_{C^j}(k^{-1/7+o(1)})$ by implicit differentiation. A critical point outside the
+amplitude support is allowed.
+
+Stationary phase gives, up to $O(D^{-A})$ for arbitrary fixed $A$,
+\[
+ T(x,y)=D^{-1/2}a(x,y)e(DS(x,y)),\qquad S=\phi(z_*,w).
+\]
+The amplitude has subpower derivatives. For example, divide the phase by $|\lambda_0|$, subtract
+its critical value and take the signed square root of twice the absolute difference as
+coordinate near the critical point. The change and its inverse have subpower derivative bounds
+by the integral Taylor formula. Quadratic stationary phase with large parameter $D|\lambda_0|$
+gives the assertion, using extra terms to absorb subpower losses. Away from the critical point
+integrate by parts. The same bounds permit smooth localization to $D^{o(1)}$ rectangles with
+margins $D^{-o(1)}$ satisfying \eqref{e1}, by choosing a mesh sufficiently small compared with
+$|\lambda_0|$. The leading critical value is
+\[
+ S_0=2\operatorname{sgn}(\lambda_0)|B|^{3/2}/\sqrt{|\lambda_0|},
+ \qquad S-S_0=O_{C^j}(k^{-1/7+o(1)}).
+\]
+This has form \eqref{e1} with $a_0=(A_1/A_2)^{3/2}$ since
+$B=\sqrt{A_1 A_2}(t-t^{-1})$. The derivative errors are smaller than $D^{-1/10}$ by \eqref{e29}.
+The passage to the model is only in the curvature test. The matrices always use the exact phase.
+
+\subsection{The two grids and the Hecke weights}
+
+The mesh in $x$ on $s\equiv r_0\bmod d$ is $1/R_0$, and the offset in mesh units is $r_0/d$. On
+the paired progression the offset is $-br_0/d$. We place both grids inside finer ones to make
+the exponent in \eqref{e7} uniform. Choose an integer $t_0$ coprime to $d$ between $T_0$ and
+$2T_0$, where
+\[
+                   T_0=(D/R_0)D^{-19/100}.
+\]
+By \eqref{e29}, $T_0\ge k^{1/140-o(1)}$. Inclusion-exclusion gives $T_0\varphi(d)/d+O(\tau(d))$
+choices, which tends to infinity since $d$ is polynomially bounded. Set $R=t_0 R_0$, $J=D/R$.
+The original matrices are restrictions of the matrices in Section~4 with $b_0=b$. Moreover $J\le
+k^{19/140+o(1)}$, while $d/|b|\asymp H\ge k^{1/7-o(1)}$ and $|b|\gg H$. Thus for $\gamma=1/100$
+one has $J^{1+\gamma}(1+|b|)<d$ and $J^{1+\gamma}<|b|$. A congruence as in \eqref{e6} first
+forces equality as integers and then both entries zero. This is why the average on a
+\emph{single} paired translation enforces two independent equations.
+
+Let $N_{r_0}$ be the operator norm of the original matrix of $T$ at these residues, before
+primitivity. By \eqref{e7}, the triangle inequality in the normalized $\ell^m$ norm over
+residues, and the subpower number of rectangles,
+\begin{equation}\label{e30}
+ \left(d^{-1}\sum_{r_0}N_{r_0}^2\right)^{1/2}
+          \le D^{-1/(25m)+o(1)} .
+\end{equation}
+Entrywise negligible errors can be summed absolutely since all lengths are polynomial in $D$. Put
+$F_r=\sum_{s\equiv r\bmod d,\ s\asymp M/n}|\lambda(ns)|^2$.
+There are $O(R_0)$ points per residue by \eqref{e29}, and
+\[
+ \sum_r F_r^2\ll R_0\sum_{m'\asymp M}|\lambda(m')|^4
+           \le k^{o(1)} R_0 M.
+\]
+Using \eqref{e26} within each pair of classes, followed by Cauchy and the permutation of
+classes, gives the following replacement for \eqref{e25} on \eqref{e28}:
+\begin{equation}\label{e31}
+ \begin{aligned}
+ \left|\sum_{s,s'}^*\lambda(ns)\overline{\lambda(ns')} T(x,y)\right|
+ &\le k^{o(1)}\sum_r N_r\sqrt{F_r F_{-br}}\\
+ &\le k^{o(1)}D^{-1/(25m)}\sqrt{d R_0 M}
+ \le k^{o(1)}D^{-1/(25m)}M .
+ \end{aligned}
+\end{equation}
+All estimates are uniform over the triples in \eqref{e28}. Equivalently, if this bound with the
+indicated subpower loss were to fail by a fixed power along a subsequence, selecting an
+offending triple on it would contradict \eqref{e7}.
+
+\paragraph{Conclusion.}
+There are at most $k^{o(1)}$ values of $n$ here. Restoring $P^2 L/n^2$ in \eqref{e19}, summing
+the $O(H^2U^2)$ triples and taking the square root in \eqref{e18} gives
+\[
+ \ll k^{o(1)}D^{-1/(50m)}\frac{NX^2}{Q^2}HU
+ \le k^{9/7-79/(7000m)+o(1)} .
+\]
+This contradicts \eqref{e28} with its required block size. The moment order $m$ was fixed before the sequence was chosen.
+The gain $79/(7000m)$ applies to the selected blocks before subpower
+losses. Since the argument excludes every such sequence of failures,
+it proves the existence of a common $\eta>0$ in Theorem~\ref{thm:main}.
+It does not identify $\eta$ with that block exponent.\hfill$\square$
+
+\paragraph{Scope of the computations.}
+The accompanying script checks rational exponent calculations at the
+parameter extremes, differentiates the model phases symbolically and
+tests finite instances of the arithmetic identities. It also evaluates
+the radical products at two specializations modulo $10007$ and performs
+numerical checks of second variations, matrix norms and stationary
+values. The uniform exceptional-set estimate, the return count, the
+trace bound and the passage to the central value are analytic arguments
+in the text. The script neither enumerates paths in dimension $m$ nor
+certifies those estimates.
+
+\section*{Author contributions and use of AI}
+Peiwei Wu and Qian Peng conceived the research program, shaped the mathematical framework and proof strategy, reviewed and revised the manuscript, and take responsibility for the content of the paper. AI assistants (Antigravity and Codex) contributed to proof exploration, verification scripting, and manuscript drafting.
+
+\clearpage
+\begin{thebibliography}{99}
+\small
+\bibitem{Blomer}
+V. Blomer,
+\doi{10.1353/ajm.2012.0032}{Subconvexity for twisted $L$-functions on $\GL(3)$},
+\emph{Amer. J. Math.} \textbf{134} (2012), no.~5, 1385--1421.
+
+\bibitem{GJ}
+S. Gelbart and H. Jacquet,
+\doi{10.24033/asens.1355}{A relation between automorphic representations
+of $\GL(2)$ and $\GL(3)$},
+\emph{Ann. Sci. \'Ecole Norm. Sup.} (4) \textbf{11} (1978), no.~4, 471--542.
+
+\bibitem{GL}
+D. Goldfeld and X. Li,
+\doi{10.1155/IMRN/2006/86295}{Voronoi formulas on $\GL(n)$},
+\emph{Int. Math. Res. Not.} \textbf{2006}, Art.~ID 86295, 25~pp.
+
+\bibitem{Han}
+A. Han, Subconvexity for $\GL(3)\times\GL(2)$ $L$-functions in the
+$\GL(2)$ spectral aspect, preprint, December 2026, \arxiv{2612.09870}.
+
+\bibitem{HB}
+D. R. Heath-Brown, A new form of the circle method, and its application
+to quadratic forms, \emph{J. Reine Angew. Math.} \textbf{481} (1996), 149--206.
+
+\bibitem{Huang}
+B. Huang, \href{https://arxiv.org/abs/2104.13025}{Uniform bounds for
+$\GL(3)\times\GL(2)$ $L$-functions}, \emph{J. Inst. Math. Jussieu}
+\textbf{23} (2024), no.~4, 1607--1650.
+
+\bibitem{IK}
+H. Iwaniec and E. Kowalski, \emph{Analytic Number Theory},
+Amer. Math. Soc. Colloq. Publ., vol.~53, American Mathematical Society,
+Providence, RI, 2004.
+
+\bibitem{JS}
+H. Jacquet and J. A. Shalika,
+\doi{10.2307/2374103}{On Euler products and the classification of automorphic representations. I},
+\emph{Amer. J. Math.} \textbf{103} (1981), no.~3, 499--558.
+
+\bibitem{KS}
+H. H. Kim, \doi{10.1090/S0894-0347-02-00410-1}{Functoriality for the
+exterior square of $\GL_4$ and the symmetric fourth of $\GL_2$},
+with Appendix~1 by D. Ramakrishnan and Appendix~2 by H. H. Kim and
+P. Sarnak, \emph{J. Amer. Math. Soc.} \textbf{16} (2003), no.~1, 139--183.
+
+\bibitem{KMV}
+E. Kowalski, P. Michel and J. VanderKam,
+\doi{10.1215/S0012-7094-02-11416-1}{Rankin--Selberg $L$-functions
+in the level aspect}, \emph{Duke Math. J.} \textbf{114} (2002), no.~1, 123--191.
+
+\bibitem{Li}
+X. Li, \doi{10.1007/s00039-008-0692-5}{The central value of the
+Rankin--Selberg $L$-functions}, \emph{Geom. Funct. Anal.}
+\textbf{18} (2009), no.~5, 1660--1695.
+
+\bibitem{LNQ}
+Y. Lin, R. M. Nunes and Z. Qi, \href{https://arxiv.org/abs/2112.14396}{Strong
+subconvexity for self-dual $\GL(3)$ $L$-functions},
+\emph{Int. Math. Res. Not. IMRN} \textbf{2023}, no.~13, 11453--11470.
+
+\bibitem{MS}
+S. D. Miller and W. Schmid,
+\doi{10.4007/annals.2006.164.423}{Automorphic distributions, $L$-functions,
+and Voronoi summation for $\GL(3)$},
+\emph{Ann. of Math.} (2) \textbf{164} (2006), no.~2, 423--488.
+\end{thebibliography}
+\end{document}
