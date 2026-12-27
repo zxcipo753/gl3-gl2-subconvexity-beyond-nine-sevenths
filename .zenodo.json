@@ -3,7 +3,7 @@
   "upload_type": "publication",
   "publication_type": "preprint",
   "publication_date": "2026-12-28",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "creators": [
     {
       "name": "Wu, Peiwei",
@@ -14,14 +14,15 @@
       "orcid": "0009-0009-2486-2485"
     }
   ],
-  "description": "<p>Let π be a fixed level-one GL(3) Hecke–Maass cusp form and let f vary over level-one GL(2) Hecke–Maass cusp forms of spectral parameter k. We prove that the central value of their Rankin–Selberg convolution is bounded by a constant times k raised to the power 9/7 − η + ε, for an absolute η &gt; 0 and every ε &gt; 0. The constant may depend on π and ε. The result includes non-self-dual π.</p><p>We average a fixed even trace over paired residue classes. Two vanishing sums on the dual frequencies and a bound for returns of alternating coordinate changes yield cancellation in the nonzero Poisson frequencies.</p>",
+  "description": "<p>Let π be a fixed level-one GL(3) Hecke–Maass cusp form and let f vary over level-one GL(2) Hecke–Maass cusp forms of spectral parameter k. We prove that the central value of their Rankin–Selberg convolution is bounded by a constant times k raised to the power 9/7 − η + ε, for an absolute η &gt; 0 and every ε &gt; 0. The constant may depend on π and ε. The result includes non-self-dual π.</p><p>We average a fixed even trace over paired residue classes. Two vanishing sums on the dual frequencies and a bound for returns of alternating coordinate changes yield cancellation in the nonzero Poisson frequencies.</p><p>Version 1.0.1 adds a partial Stage-1 Lean 4 companion archive (<code>gl3-gl2-subconvexity-lean4-v101.tar.gz</code>, 63 audited root declarations checked across four independent kernel gates without custom axioms; see <code>SCOPE.md</code> inside the archive for the exact formalized vs. analytic boundary).</p>",
   "keywords": [
     "Rankin–Selberg L-functions",
     "subconvexity",
     "Hecke–Maass cusp forms",
     "spectral aspect",
     "Voronoi summation",
-    "oscillatory matrices"
+    "oscillatory matrices",
+    "Lean 4"
   ],
   "related_identifiers": [
     {

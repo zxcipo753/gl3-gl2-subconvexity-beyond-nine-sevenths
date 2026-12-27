@@ -36,6 +36,10 @@ The script requires Python 3 with assertions enabled, NumPy, SymPy and mpmath. T
 | Sections 5–6 | Delta and character identities at finite moduli, progression bounds, gamma ratios, stationary values and parameter inequalities |
 | Section 7 | Grid restrictions, coefficient concentration and the exponents in the final block estimate |
 
-The script’s reference to `PROOF.md` denotes the original proof notes. It reads no external files. Its final block saving applies before subpower losses and does not give a numerical value of $\eta$. Uniform sublevel bounds, Poisson localization, asymptotic estimates and the limiting argument rely on the written proof.
+The script reads no external files. Its final block saving applies before subpower losses and does not give a numerical value of $\eta$. Uniform sublevel bounds, Poisson localization, asymptotic estimates and the limiting argument rely on the written proof.
 
 The [citation file](CITATION.cff) identifies the companion software. The [deposit metadata](.zenodo.json) describes the preprint.
+
+## Lean 4 companion archive (partial formalization)
+
+Version `1.0.1` adds the Stage-1 Lean 4 companion archive `gl3-gl2-subconvexity-lean4-v101.tar.gz`, verified across four independent kernel gates without custom axioms (63 audited root declarations; see `SCOPE.md` inside the archive).

@@ -11,7 +11,7 @@ authors:
     email: "qianpeng@student.unimelb.edu.au"
     orcid: "https://orcid.org/0009-0009-2486-2485"
 repository-code: "https://github.com/zxcipo753/gl3-gl2-subconvexity-beyond-nine-sevenths"
-version: "1.0.0"
+version: "1.0.1"
 date-released: "2026-12-28"
 abstract: "Finite algebraic, arithmetic and numerical checks for the proof of a power saving beyond 9/7 in the GL(2) spectral aspect."
 keywords:

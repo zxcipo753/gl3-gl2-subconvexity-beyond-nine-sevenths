@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Finite controls for PROOF.md. Offline. Requires sympy, numpy and mpmath.
+"""Finite controls for the GL(3) x GL(2) subconvexity exponent calculations. Offline. Requires sympy, numpy and mpmath.
 
 All exponents and integer checks are exact. Floating checks have explicit
 tolerances. No numerical extrapolation or proof of an asymptotic is attempted.
